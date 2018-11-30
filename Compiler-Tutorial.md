@@ -11,7 +11,7 @@ For this, you will need the following:
 * The dotnet core sdk. Get it here: https://dotnet.microsoft.com/download
 * Some make program. On ubuntu, install build-essentials. On mac, you can probably get it by installing xcode and friends.
 
-Got the things? Good. Lets install the toolchain.
+Got the things? Good. Let's install the toolchain.
 
 * First clone the repo: `git clone git@github.com:jpfeiffer16/Synacor.git`
 * cd into the root of the repo and run `npm install -g .` That will install the assembler, disassembler, and vm.
