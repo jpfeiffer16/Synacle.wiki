@@ -20,7 +20,7 @@ Got the things? Good. Let's install the toolchain.
 * cd into the root of the repo and run `npm install -g .` That will install the assembler, disassembler, and vm.
 * cd into the compiler dir with `cd cs/syncomp/src`
 * Install the compiler with `sudo make install`
-* Now you should have the `syncomp`, `syn-vm`, `syn-asm`, and `syn-disasm` installed.
+* Now you should have the `syncomp`, `syn-vm`, `syn-asm`, and `syn-disasm` commands installed.
 
 
 If you have issues with any of these steps, just open an issue and I'll check it out.
