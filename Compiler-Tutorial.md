@@ -38,4 +38,5 @@ Let's start with this:
 println("Hello, world");
 ```
 Now compile and run it with: `cat hello.bc | syncomp - | syn-asm - > hello.bin` then run `syn-vm -b hello.bin`
+
 You should get `Hello, world` greeting you on your terminal.
