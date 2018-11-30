@@ -1,7 +1,10 @@
-Disclaimer:
+### Disclaimer:
+
 What you are about to read/follow will not have any useful value or improve your life an any way. It may eat your laptop. End Disclaimer.
 
 But hey, you're not here for useful stuff. Let's do a thing.
+
+### Getting started:
 
 First, we need to build and install the tool chain.
 For this, you will need the following:
@@ -17,6 +20,10 @@ Got the things? Good. Let's install the toolchain.
 * cd into the root of the repo and run `npm install -g .` That will install the assembler, disassembler, and vm.
 * cd into the compiler dir with `cd cs/syncomp/src`
 * Install the compiler with `sudo make install`
+* Now you should have the `syncomp`, `syn-vm`, `syn-asm`, and `syn-disasm` installed.
+
 
 If you have issues with any of these steps, just open an issue and I'll check it out.
+
 Now that is done we can make a simple program and run it.
+
