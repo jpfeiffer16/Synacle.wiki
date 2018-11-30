@@ -27,3 +27,15 @@ If you have issues with any of these steps, just open an issue and I'll check it
 
 Now that is done we can make a simple program and run it.
 
+* run `mkdir helloworld` somewhere
+* `cd helloworld`
+
+Now create a file called something like `hello.bc`.
+Let's start with this:
+```
+#include "stdlib.bc"
+
+println("Hello, world");
+```
+Now compile and run it with: `cat hello.bc | syncomp - | syn-asm - > hello.bin` then run `syn-vm -b hello.bin`
+You should get `Hello, world` greeting you on your terminal.
