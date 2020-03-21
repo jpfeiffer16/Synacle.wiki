@@ -9,6 +9,14 @@ The idea of pointers are also used heavily as in c, but the ways they are declar
 The compiler somewhat crudely written in C#. It emits assembly code that can then be fed into the assembler in the repo to create a binary.
 
 ## Built in types
+> `int`
+
+> `string`
+
+> `ptr<T>`
+
+> `func<Tin.., Tout>`
+
 
 ## Custom Data structures
 structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef`stuff. As soon as they are declared, they can be used to bind variables. Only major difference from C here is that fields are separated with commas instead of semicolons. No initializer syntax is present yet.
