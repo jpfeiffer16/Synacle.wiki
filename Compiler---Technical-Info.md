@@ -1,7 +1,7 @@
 # Technical Info about the compiler.
 
 The BC Compiler is a compiler that targets the Synacor VM.
-It compiles a language named BC to synacor bytecode that can be run on any spec-compliant Synacor VM that was build for the [Synacor Challenge](https://challenge.synacor.com/).
+It compiles a language named BC to Synacor bytecode that can be run on any spec-compliant Synacor VM that was build for the [Synacor Challenge](https://challenge.synacor.com/).
 
 The syntax is loosely based on C except where parsing convenience is concerned. EG deref is ~ instead of * as it is in c.
 The idea of pointers are also used heavily as in c, but the ways they are declared are different. They are implemented with a C# generics-like syntax where you have a pointer to `T` `ptr<T>`. At the time of creation, I thought this was more readable. jury's still out here.
@@ -9,13 +9,33 @@ The idea of pointers are also used heavily as in c, but the ways they are declar
 The compiler somewhat crudely written in C#. It emits assembly code that can then be fed into the assembler in the repo to create a binary.
 
 ## Built in types
-> `int`
+### `int`
+`int`s are the basic building block of Synacor bytecode. They are 16 bit unsigned LE integers. This is all you get as far as numeric operations in the Synacor VM.
 
-> `string`
+### `string`
+`strings`s are wrapper around a \0 terminated sequence of `int`s which represents a string. It's basically a wrapper around a void pointer and can be interchangeably cast as such. eg `"test" as ptr`
 
-> `ptr<T>`
+### `ptr<T>`
+pointers can point to any type and the type checker uses this to enforce type safety even when using pointers. This does not of course apply if you are casting to a void pointer. eg:
+```
+type test
+{
+  int id
+}
+ptr<test> &test_instance;
+do_something(test_instance);
+```
+The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing object for the pointer.
+Currently, dereferncing does not work correctly for complex types or primatives when modifying the values, so the current solution is to do arrow access for complex types and copies for primatives.
+eg:
+```
+function do_something(ptr<test> test_thing)
+{
+  test_thing->id = 123;
+}
+```
 
-> `func<Tin.., Tout>`
+### `func<Tin.., Tout>`
 
 
 ## Custom Data structures
@@ -27,3 +47,5 @@ type person
   string name
 }
 ```
+
+## Preprocessor
