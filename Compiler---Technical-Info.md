@@ -17,7 +17,7 @@ The compiler somewhat crudely written in C#. It emits assembly code that can the
 
 ### `ptr<T>`
 pointers can point to any type and the type checker uses this to enforce type safety even when using pointers. This does not of course apply if you are casting to a void pointer. eg:
-```
+```c
 type test
 {
   int id
@@ -28,7 +28,7 @@ do_something(test_instance);
 The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing object for the pointer.
 Currently, dereferncing does not work correctly for complex types or primatives when modifying the values, so the current solution is to do arrow access for complex types and copies for primatives.
 eg:
-```
+```c
 function do_something(ptr<test> test_thing)
 {
   test_thing->id = 123;
