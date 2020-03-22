@@ -51,7 +51,24 @@ function do_something_basic(int id) : int
 
 
 ### `func<Tin.., Tout>`
+function pointers are implemented much the same way as raw pointers. It give an extra layer of abstraction and typesafety here by requiring you to specify in and return types.
+eg a function the takes an int and returns a string would be specified as `func<int, string>`. You always have to specify the return type. For example, a function that takes a string and returns nothing
+would be specified as `func<string, void>`.
+Function declarations are func types. They can be explicitly assigned just like in Javascript and C#:
+```c
+type test_type
+{
+    int id
+}
 
+func<int, ptr<test_type>> test_type_factory = function(int id) : ptr<test_type>
+{
+    ptr<test_type> &t;
+    t->id = id;
+    return t;
+}
+ptr<test_type> shinny_new_test = test_type_factory(123);
+```
 
 ## Custom Data structures
 structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef`stuff. As soon as they are declared, they can be used to bind variables. Only major difference from C here is that fields are separated with commas instead of semicolons. No initializer syntax is present yet.
