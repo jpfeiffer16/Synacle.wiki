@@ -28,12 +28,27 @@ do_something(test_instance);
 The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing object for the pointer.
 Currently, dereferncing does not work correctly for complex types or primatives when modifying the values, so the current solution is to do arrow access for complex types and copies for primatives.
 eg:
+> Complex (Custom types)
+
 ```c
+//                      V-- here the value is passed by reference by virtue of using the ptr. Passing by copy with custom types does not work.
 function do_something(ptr<test> test_thing)
 {
+  // The ptr is returned with a register, copyied, and then used to point to the same data that we used in the function scope
   test_thing->id = 123;
 }
 ```
+
+> Primatives (think int, string)
+```c
+//                          V-- here the value is passed by copy. Just like primatives in C#
+function do_something_basic(int id) : int
+{
+  // The value is returned and copied out of a register here as well.
+  return id + 123;
+}
+```
+
 
 ### `func<Tin.., Tout>`
 
