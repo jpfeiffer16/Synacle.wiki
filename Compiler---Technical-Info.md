@@ -67,7 +67,7 @@ func<int, ptr<test_type>> test_type_factory = function(int id) : ptr<test_type>
     t->id = id;
     return t;
 }
-ptr<test_type> shinny_new_test = test_type_factory(123);
+ptr<test_type> shiny_new_test = test_type_factory(123);
 ```
 
 ## Custom Data structures
