@@ -70,6 +70,26 @@ func<int, ptr<test_type>> test_type_factory = function(int id) : ptr<test_type>
 ptr<test_type> shiny_new_test = test_type_factory(123);
 ```
 
+## Implicit typing
+As the types in the example above is a bit cumbersome to type a lot, you could use an implicit
+type here as follows:
+```
+#include "stdlib.bc"
+var test_type_factory = function(int id) : ptr<test_type>
+{
+    ptr<test_type> &t;
+    t->id = id;
+    return t;
+}
+println(typeof(test_type_factory)); // Prints "func<int, ptr<test_type>>"
+
+var shiny_new_test = test_type_factory(123);
+println(typeof(shiny_new_test)); // Prints "ptr<test_type>"
+```
+Implicit types can be used wherever the type of the assigned object can reasonably be inferred.
+This obviously does not work for standalone variable declarations as the type cannot be known if you aren't assigning 
+anything to the variable. Because of this, implicit typing cannot be used in parameter definitions in function definitions as well.
+
 ## Custom Data structures
 structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef`stuff. As soon as they are declared, they can be used to bind variables. Only major difference from C here is that fields are separated with commas instead of semicolons. No initializer syntax is present yet.
 ```c
