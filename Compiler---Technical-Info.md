@@ -88,7 +88,7 @@ println(typeof(shiny_new_test)); // Prints "ptr<test_type>"
 ```
 Implicit types can be used wherever the type of the assigned object can reasonably be inferred.
 This obviously does not work for standalone variable declarations as the type cannot be known if you aren't assigning 
-anything to the variable. Because of this, implicit typing cannot be used in parameter definitions in function definitions as well.
+anything to the variable. Because of this, implicit typing cannot be used in parameter definitions in function definitions as well. Another example is declaration of pointer types since the type of the pointer must be known. eg. `ptr<test_type> &test_type`
 
 ## Custom Data structures
 structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef`stuff. As soon as they are declared, they can be used to bind variables. Only major difference from C here is that fields are separated with commas instead of semicolons. No initializer syntax is present yet.
