@@ -73,7 +73,7 @@ ptr<test_type> shiny_new_test = test_type_factory(123);
 ## Implicit typing
 As the types in the example above is a bit cumbersome to type a lot, you could use an implicit
 type here as follows:
-```
+```c
 #include "stdlib.bc"
 var test_type_factory = function(int id) : ptr<test_type>
 {
