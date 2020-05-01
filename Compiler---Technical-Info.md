@@ -71,7 +71,7 @@ ptr<test_type> shiny_new_test = test_type_factory(123);
 ```
 
 ## Implicit typing
-As the types in the example above is a bit cumbersome to type a lot, you could use an implicit
+As the types in the example above are a bit cumbersome to type a lot, you could use an implicit
 type here as follows:
 ```c
 #include "stdlib.bc"
