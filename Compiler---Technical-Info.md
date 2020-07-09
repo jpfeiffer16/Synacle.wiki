@@ -102,8 +102,8 @@ structs or `types` as they are called in BC are created with the `type` keyword.
 ```c
 type person
 {
-  int age,
-  string name
+  int age;
+  string name;
 }
 ```
 
