@@ -3,8 +3,7 @@
 The BC Compiler is a compiler that targets the Synacor VM.
 It compiles a language named BC to Synacor bytecode that can be run on any spec-compliant Synacor VM that was build for the [Synacor Challenge](https://challenge.synacor.com/).
 
-The syntax is loosely based on C except where parsing convenience is concerned. EG deref is ~ instead of * as it is in c.
-The idea of pointers are also used heavily as in c, but the ways they are declared are different. They are implemented with a C# generics-like syntax where you have a pointer to `T` `ptr<T>`. At the time of creation, I thought this was more readable. jury's still out here.
+The syntax is loosely based on C. The idea of pointers is used heavily as in c, but the ways they are declared are different. They are implemented with a C# generics-like syntax where you have a pointer to `T` `ptr<T>`. At the time of creation, I thought this was more readable. jury's still out here.
 
 The compiler somewhat crudely written in C#. It emits assembly code that can then be fed into the assembler in the repo to create a binary.
 
@@ -26,15 +25,23 @@ ptr<test> &test_instance;
 do_something(test_instance);
 ```
 The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing object for the pointer.
-Currently, dereferncing does not work correctly for complex types or primatives when modifying the values, so the current solution is to do arrow access for complex types and copies for primatives.
+Currently, dereferncing does not work correctly for complex types or primitives when modifying the values, so the current solution is to do arrow access for complex types and copies for primitives.
 eg:
 > Complex (Custom types)
 
 ```c
-//                      V-- here the value is passed by reference by virtue of using the ptr. Passing by copy with custom types does not work.
+//                      V-- here the value is passed by reference by virtue of using the ptr.
 function do_something(ptr<test> test_thing)
 {
-  // The ptr is returned with a register, copyied, and then used to point to the same data that we used in the function scope
+  // The ptr is returned with a register, copied, and then used to point to the same data that we used in the function scope
+  test_thing->id = 123;
+}
+```
+```c
+//                      V-- here the value is passed by stack.
+function do_something(test test_thing)
+{
+  // The ptr is returned with by loading up the stack with it's members, copied, and then used to point to the same data that we used in the function scope
   test_thing->id = 123;
 }
 ```
