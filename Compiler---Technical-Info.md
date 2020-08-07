@@ -41,8 +41,8 @@ function do_something(ptr<test> test_thing)
 //                      V-- here the value is passed by stack.
 function do_something(test test_thing)
 {
-  // The ptr is returned with by loading up the stack with it's members, copied, and then used to point to the same data that we used in the function scope
-  test_thing->id = 123;
+  // The test_thing is returned by loading up the stack with it's members, copied, and then used to point to the same data that we used in the function scope
+  test_thing.id = 123;
 }
 ```
 
