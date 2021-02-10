@@ -1,11 +1,11 @@
 # Technical Info about the compiler.
 
 The BC Compiler is a compiler that targets the Synacor VM.
-It compiles a language named BC to Synacor bytecode that can be run on any spec-compliant Synacor VM that was build for the [Synacor Challenge](https://challenge.synacor.com/).
+It compiles a language named BC to Synacor bytecode that can be run on any spec-compliant Synacor VM that was built for the [Synacor Challenge](https://challenge.synacor.com/).
 
-The syntax is loosely based on C. The idea of pointers is used heavily as in c, but the ways they are declared are different. They are implemented with a C# generics-like syntax where you have a pointer to `T` `ptr<T>`. At the time of creation, I thought this was more readable. jury's still out here.
+The syntax is loosely based on C. The idea of pointers is used heavily as in c, but the ways they are declared are different. They are implemented with a C# generics-like syntax where you have a pointer to `T` `ptr<T>`. At the time of creation, I thought this was more readable. Jury's still out here.
 
-The compiler somewhat crudely written in C#. It emits assembly code that can then be fed into the assembler in the repo to create a binary.
+The compiler is somewhat crudely written in C#. It emits assembly code that can then be fed into the assembler in the repo to create a binary.
 
 ## Built in types
 ### `int`
@@ -24,7 +24,7 @@ type test
 ptr<test> &test_instance;
 do_something(test_instance);
 ```
-The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing object for the pointer.
+The declaration syntax for the pointer here `ptr<test> &test_instance;` is a shortcut that automatically creates the backing variable for the pointer.
 Currently, dereferncing does not work correctly for complex types or primitives when modifying the values, so the current solution is to do arrow access for complex types and copies for primitives.
 eg:
 > Complex (Custom types)
@@ -41,7 +41,7 @@ function do_something(ptr<test> test_thing)
 //                      V-- here the value is passed by stack.
 function do_something(test test_thing)
 {
-  // The test_thing is returned by loading up the stack with it's members, copied, and then used to point to the same data that we used in the function scope
+  // The test_thing is returned by loading up the stack with its members, copied, and then used to point to the same data that we used in the function scope
   test_thing.id = 123;
 }
 ```
@@ -98,7 +98,7 @@ This obviously does not work for standalone variable declarations as the type ca
 anything to the variable. Because of this, implicit typing cannot be used in parameter definitions in function definitions as well. Another example is declaration of pointer types since the type of the pointer must be known. eg. `ptr<test_type> &test_type`
 
 ## Custom Data structures
-structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef`stuff. As soon as they are declared, they can be used to bind variables. Only major difference from C here is that fields are separated with commas instead of semicolons. No initializer syntax is present yet.
+structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef` stuff. As soon as they are declared, they can be used to bind variables. No initializer syntax is present yet.
 ```c
 type person
 {
