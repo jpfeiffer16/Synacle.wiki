@@ -12,7 +12,7 @@ The compiler is somewhat crudely written in C#. It emits assembly code that can 
 `int`s are the basic building block of Synacor bytecode. They are 16 bit unsigned LE integers. This is all you get as far as numeric operations in the Synacor VM.
 
 ### `string`
-`strings`s are wrapper around a \0 terminated sequence of `int`s which represents a string. It's basically a wrapper around a void pointer and can be interchangeably cast as such. eg `"test" as ptr`
+`string`s are wrapper around a \0 terminated sequence of `int`s which represents a string. It's basically a wrapper around a void pointer and can be interchangeably cast as such. eg `"test" as ptr`
 
 ### `ptr<T>`
 pointers can point to any type and the type checker uses this to enforce type safety even when using pointers. This does not of course apply if you are casting to a void pointer. eg:
@@ -77,7 +77,7 @@ func<int, ptr<test_type>> test_type_factory = function(int id) : ptr<test_type>
 ptr<test_type> shiny_new_test = test_type_factory(123);
 ```
 
-## Implicit typing
+### Implicit typing
 As the types in the example above are a bit cumbersome to type a lot, you could use an implicit
 type here as follows:
 ```c
@@ -97,7 +97,7 @@ Implicit types can be used wherever the type of the assigned object can reasonab
 This obviously does not work for standalone variable declarations as the type cannot be known if you aren't assigning 
 anything to the variable. Because of this, implicit typing cannot be used in parameter definitions in function definitions as well. Another example is declaration of pointer types since the type of the pointer must be known. eg. `ptr<test_type> &test_type`
 
-## Custom Data structures
+### Custom Data structures
 structs or `types` as they are called in BC are created with the `type` keyword. No need for any `typedef` stuff. As soon as they are declared, they can be used to bind variables. No initializer syntax is present yet.
 ```c
 type person
@@ -107,4 +107,7 @@ type person
 }
 ```
 
-## Preprocessor
+## Preprocessor Directives
+
+### `#include "<filepath>"`
+Includes the specified bc file into the current one.
