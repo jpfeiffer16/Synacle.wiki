@@ -34,7 +34,7 @@ eg:
 function do_something(ptr<test> test_thing)
 {
   // The ptr is returned with a register, copied, and then used to point to the same data that we used in the function scope
-  test_thing->id = 123;
+  return test_thing->id = 123;
 }
 ```
 ```c
@@ -42,7 +42,7 @@ function do_something(ptr<test> test_thing)
 function do_something(test test_thing)
 {
   // The test_thing is returned by loading up the stack with its members, copied, and then used to point to the same data that we used in the function scope
-  test_thing.id = 123;
+  return test_thing.id = 123;
 }
 ```
 
@@ -58,7 +58,7 @@ function do_something_basic(int id) : int
 
 
 ### `func<Tin.., Tout>`
-function pointers are implemented much the same way as raw pointers. It give an extra layer of abstraction and typesafety here by requiring you to specify in and return types.
+function pointers are implemented much the same way as raw pointers. It gives an extra layer of abstraction and typesafety here by requiring you to specify in and return types.
 eg a function the takes an int and returns a string would be specified as `func<int, string>`. You always have to specify the return type. For example, a function that takes a string and returns nothing
 would be specified as `func<string, void>`.
 Function declarations are func types. They can be explicitly assigned just like in Javascript and C#:
